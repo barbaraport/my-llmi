@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 
-</html>
-
 <head>
     <meta charset="UTF-8">
     <title>Master's Summarization</title>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -16,17 +15,21 @@
         <div id="markdown-container"></div>
     </div>
     <script>
+        const markdownContainer = document.getElementById('markdown-container');
         let rawText = '';
+
+        function updateUI(rawText) {
+            markdownContainer.innerHTML = marked.parse(rawText);
+        }
 
         function fetchSummarizedContent() {
             rawText = '';
-            const markdownContainer = document.getElementById('markdown-container');
             markdownContainer.innerHTML = 'Loading...';
 
             const eventSource = new EventSource('http://localhost:8000/erasmus');
             
             eventSource.onmessage = (event) => {
-                CLOSE_SIGNAL = "###[ALL-SCHOLARSHIPS-DONE]###";
+                const CLOSE_SIGNAL = "###[ALL-SCHOLARSHIPS-DONE]###";
 
                 if (event.data.trim() === CLOSE_SIGNAL) {
                     eventSource.close();
@@ -34,8 +37,10 @@
                 };
 
                 rawText += event.data.trim();
-                markdownContainer.innerHTML = marked.parse(rawText)
+
+                updateUI(rawText);
             };
+
             eventSource.onerror = (error) => {
                 if (eventSource.readyState === EventSource.CLOSED) return; 
 
