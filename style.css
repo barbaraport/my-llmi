@@ -18,4 +18,12 @@ body {
 button {
     font: inherit;
     color: inherit;
+    width: min-content;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 16px;
 }

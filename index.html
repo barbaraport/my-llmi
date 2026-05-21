@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <div>
+    <div class="content">
         <h1>Master's Summarization</h1>
         <button onclick="fetchSummarizedContent()">Generate</button>
         <div id="markdown-container"></div>
@@ -23,8 +23,8 @@
         }
 
         function fetchSummarizedContent() {
-            rawText = '';
             markdownContainer.innerHTML = 'Loading...';
+            rawText = '';
 
             const eventSource = new EventSource('http://localhost:8000/erasmus');
             
@@ -36,9 +36,10 @@
                     return;
                 };
 
-                rawText += event.data.trim();
-
-                updateUI(rawText);
+                if (event.data.trim()) {
+                    rawText += event.data.trim();
+                    updateUI(rawText);
+                }
             };
 
             eventSource.onerror = (error) => {
